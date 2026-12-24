@@ -7,6 +7,7 @@
 <link rel="icon" href="data:,">
 <title>SOLE DISTRICT — Sneaker Vault, Gurugram | Sample Concept</title>
 <meta name="description" content="A sample concept website for a premium sneaker store in Gurugram — rotating colourway carousel, size picker, bag and demo checkout. By Horizon Web Studio.">
+<link rel="preload" as="image" href="assets/volt-cut.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -20,20 +21,21 @@
 html{scroll-behavior:smooth}
 body{background:#070806;color:var(--ink);font-family:Archivo,system-ui,sans-serif;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 ::selection{background:var(--accent);color:#0a0f05}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:36px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;touch-action:manipulation}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 .mono{font-family:"JetBrains Mono",monospace}
 .ticker{background:var(--accent);color:#0c1206;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.14em;overflow:hidden;white-space:nowrap;padding:8px 0;transition:background .8s}
 .ticker-track{display:inline-block;animation:tick 26s linear infinite}
 @keyframes tick{to{transform:translateX(-50%)}}
+.anim-paused .ticker-track,.anim-paused .ring{animation-play-state:paused}
 nav{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(16px,4vw,44px);background:rgba(7,8,6,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .logo{font-family:Anton,sans-serif;font-size:22px;letter-spacing:.06em;line-height:1}
 .logo span{color:var(--accent);transition:color .8s}
 .logo small{display:block;font-family:"JetBrains Mono",monospace;font-size:8.5px;letter-spacing:.34em;color:var(--mut);margin-top:3px}
 .navlinks{display:flex;gap:26px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
-.navlinks a{padding:10px 2px;opacity:.85}.navlinks a:hover{opacity:1;color:var(--accent)}
-.bagbtn{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:700;font-size:13px;background:rgba(255,255,255,.04)}
+.navlinks a{padding:13px 2px;opacity:.85}.navlinks a:hover{opacity:1;color:var(--accent)}
+.bagbtn{display:flex;align-items:center;gap:9px;min-height:44px;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:700;font-size:13px;background:rgba(255,255,255,.04)}
 .bagbtn b{background:var(--accent);color:#0c1206;border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;transition:background .8s}
 /* HERO */
 .hero{position:relative;min-height:calc(100svh - 96px);display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(1100px 620px at 50% 42%,var(--glow),transparent 62%),radial-gradient(700px 500px at 85% 90%,var(--glow),transparent 65%),linear-gradient(180deg,var(--world),#070806 88%);transition:background 1s}
@@ -54,8 +56,8 @@ nav{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-con
 .ring::after{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 18px var(--accent);transition:background .8s}
 @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
 .floor{position:absolute;left:50%;bottom:9%;width:min(64vw,620px);height:56px;transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 50%,var(--glow),transparent 70%);filter:blur(6px);pointer-events:none;transition:background 1s}
-.shoe{position:absolute;left:50%;top:50%;width:min(56vw,660px);will-change:transform,opacity,filter;pointer-events:none}
-.shoe img{width:100%;pointer-events:none;filter:drop-shadow(0 34px 44px rgba(0,0,0,.55))}
+.shoe{position:absolute;left:50%;top:50%;width:min(56vw,660px);will-change:transform,opacity;pointer-events:none}
+.shoe img{width:100%;height:auto;object-fit:contain;pointer-events:none;filter:drop-shadow(0 34px 44px rgba(0,0,0,.55))}
 .shoe .tag{display:none;position:absolute;left:50%;bottom:2%;transform:translateX(-50%);font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.26em;color:rgba(255,255,255,.75);background:rgba(0,0,0,.45);border:1px solid var(--line);padding:6px 12px;border-radius:999px;white-space:nowrap}
 .drag-hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.3em;color:rgba(255,255,255,.6);z-index:6;white-space:nowrap}
 .arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:8;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:rgba(10,11,8,.55);backdrop-filter:blur(8px);font-size:20px;display:grid;place-items:center;transition:.25s}
@@ -71,7 +73,7 @@ nav{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-con
 .price{font-size:26px;font-weight:800}
 .price-note{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.16em;color:var(--mut);border:1px solid var(--line);padding:6px 10px;border-radius:999px}
 .dots{display:flex;gap:10px;justify-content:center;margin-top:20px}
-.dot{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid transparent;transition:.25s}
+.dot{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid transparent;transition:.25s}
 .dot i{width:18px;height:18px;border-radius:50%;display:block;border:2px solid rgba(255,255,255,.35)}
 .dot.on{border-color:var(--ink);transform:scale(1.12)}
 .buy-row{margin-top:22px;display:flex;flex-direction:column;align-items:center;gap:16px}
@@ -115,15 +117,15 @@ section{padding:clamp(64px,9vw,120px) clamp(16px,4vw,44px);max-width:1380px;marg
 .card-body h3 span{color:var(--mut);font-weight:600}
 .card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
 .card-foot .p{font-weight:800;font-size:17px}
-.quick{border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-weight:700;font-size:13px;min-height:40px;transition:.2s}
+.quick{border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-weight:700;font-size:13px;min-height:44px;transition:.2s}
 .quick:hover{background:var(--accent);color:#0c1206;border-color:var(--accent)}
 .card.hide{display:none}
 /* SHOWCASE */
 .showcase-wrap{height:320vh;position:relative;max-width:none;padding:0}
 .showcase{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center;background:radial-gradient(900px 560px at 50% 55%,rgba(101,217,46,.16),transparent 62%),#080907}
 .show-word{position:absolute;font-family:Anton,sans-serif;font-size:clamp(110px,24vw,340px);line-height:1;text-transform:uppercase;background:linear-gradient(180deg,#d8ffb8,#3f9e14 90%);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.9;white-space:nowrap;will-change:transform,opacity}
-.show-shoe{width:min(80vw,820px);position:relative;z-index:2;will-change:transform}
-.show-shoe img{width:100%;filter:drop-shadow(0 34px 44px rgba(0,0,0,.55))}
+.show-shoe{width:min(78vw,760px);position:relative;z-index:2;will-change:transform}
+.show-shoe img{width:100%;height:auto;max-height:54svh;object-fit:contain;margin:0 auto;filter:drop-shadow(0 34px 44px rgba(0,0,0,.55))}
 .chip{position:absolute;z-index:3;font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.16em;background:rgba(8,10,6,.72);border:1px solid rgba(182,240,156,.4);color:#d8ffb8;padding:10px 14px;border-radius:999px;opacity:0;transform:translateY(14px);transition:.5s var(--ease);white-space:nowrap}
 .chip.show{opacity:1;transform:none}
 .chip.c1{top:24%;left:8%}.chip.c2{top:30%;right:7%}.chip.c3{bottom:26%;left:10%}.chip.c4{bottom:20%;right:9%}
@@ -143,7 +145,7 @@ section{padding:clamp(64px,9vw,120px) clamp(16px,4vw,44px);max-width:1380px;marg
 .tab-panel h3{font-size:21px;font-weight:800;margin-bottom:8px}
 .tab-panel p{color:var(--mut);line-height:1.7;font-size:15px}
 .craft-img{border-radius:24px;overflow:hidden;border:1px solid var(--line);position:relative}
-.craft-img img{width:100%;aspect-ratio:1;object-fit:cover}
+.craft-img img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
 .craft-img figcaption{position:absolute;left:16px;bottom:16px;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.22em;background:rgba(0,0,0,.6);border:1px solid var(--line);padding:8px 12px;border-radius:999px}
 .perks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
 .perk{border:1px solid var(--line);border-radius:20px;padding:26px;background:var(--panel)}
@@ -169,25 +171,25 @@ footer{border-top:1px solid var(--line);padding:44px clamp(16px,4vw,44px) 110px;
 .foot-grid{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
 .foot-grid p{color:var(--mut);font-size:13.5px;line-height:1.7;max-width:560px;margin-top:12px}
 .foot-links{display:flex;gap:22px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;flex-wrap:wrap}
-.foot-links a{padding:10px 2px;opacity:.85}
+.foot-links a{padding:13px 2px;opacity:.85}
 /* DRAWER / MODAL */
 .scrim{position:fixed;inset:0;background:rgba(3,4,3,.66);backdrop-filter:blur(4px);z-index:80;opacity:0;pointer-events:none;transition:.35s}
 .scrim.on{opacity:1;pointer-events:auto}
-.drawer{visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s;position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);background:#101208;z-index:90;transform:translateX(105%);display:flex;flex-direction:column;border-left:1px solid var(--line)}
+.drawer{visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s;position:fixed;top:12px;right:12px;width:min(440px,calc(100vw - 24px));max-height:calc(100svh - 24px);background:#101208;z-index:90;transform:translateX(calc(100% + 24px));display:flex;flex-direction:column;border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.55)}
 .drawer.on{transform:none;visibility:visible;transition:transform .5s var(--ease)}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--line)}
 .drawer-head h3{font-family:Anton,sans-serif;font-weight:400;font-size:24px;text-transform:uppercase}
-.x{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;font-size:17px;display:grid;place-items:center;flex:none}
-.drawer-body{flex:1;overflow-y:auto;padding:20px 22px;padding-bottom:max(20px,env(safe-area-inset-bottom,0px))}
+.x{width:46px;height:46px;border:1px solid var(--line);border-radius:50%;font-size:17px;display:grid;place-items:center;flex:none}
+.drawer-body{flex:0 1 auto;overflow-y:auto;padding:20px 22px;padding-bottom:max(20px,env(safe-area-inset-bottom,0px))}
 .bag-item{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
 .bag-item img{width:86px;height:72px;object-fit:cover;object-position:center 46%;border-radius:14px;border:1px solid var(--line)}
 .bag-item h4{font-size:15px;font-weight:800;line-height:1.3}
 .bag-item .meta{color:var(--mut);font-size:12.5px;margin-top:3px}
 .qty{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:999px;margin-top:10px}
-.qty button{width:36px;height:36px;font-size:16px;font-weight:700}
+.qty button{width:44px;height:44px;font-size:16px;font-weight:700}
 .qty b{min-width:20px;text-align:center}
-.remove{color:#ff9a7a;font-size:12.5px;font-weight:700;padding:10px 4px}
-.bag-empty{text-align:center;color:var(--mut);padding:56px 10px;line-height:1.7}
+.remove{color:#ff9a7a;font-size:12.5px;font-weight:700;padding:12px 8px;min-height:44px}
+.bag-empty{text-align:center;color:var(--mut);padding:26px 10px 14px;line-height:1.7}
 .bag-empty .big{font-family:Anton,sans-serif;font-size:34px;color:var(--ink);text-transform:uppercase;display:block;margin-bottom:8px}
 .totals{padding:18px 0 4px;font-size:15px}
 .totals .row{display:flex;justify-content:space-between;padding:6px 0;color:var(--mut)}
@@ -202,7 +204,7 @@ footer{border-top:1px solid var(--line);padding:44px clamp(16px,4vw,44px) 110px;
 .pay.on{border-color:var(--accent);background:rgba(182,240,156,.08)}
 .full-btn{width:100%;justify-content:center;margin-top:16px}
 .demo-note{font-size:12px;color:var(--mut);line-height:1.6;text-align:center;margin-top:12px}
-.confirm{text-align:center;padding:34px 6px}
+.confirm{text-align:center;padding:22px 6px 10px}
 .confirm .tick{width:76px;height:76px;border-radius:50%;background:var(--accent);color:#0c1206;font-size:34px;display:grid;place-items:center;margin:0 auto 20px}
 .confirm h4{font-family:Anton,sans-serif;font-weight:400;font-size:32px;text-transform:uppercase}
 .confirm p{color:var(--mut);line-height:1.7;margin-top:10px;font-size:14.5px}
@@ -218,12 +220,19 @@ footer{border-top:1px solid var(--line);padding:44px clamp(16px,4vw,44px) 110px;
 .modal-body p{color:var(--mut);line-height:1.7;font-size:14.5px}
 .modal .x{position:absolute;top:14px;right:14px;background:rgba(0,0,0,.55);z-index:2}
 .toast{position:fixed;left:50%;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,20px);background:var(--ink);color:#0c1206;font-weight:700;font-size:14px;padding:14px 22px;border-radius:999px;z-index:120;opacity:0;pointer-events:none;transition:.4s var(--ease);max-width:92vw;text-align:center;box-shadow:0 18px 44px rgba(0,0,0,.5)}
-.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.on{opacity:1;transform:translate(-50%,0);visibility:visible}
+.toast{visibility:hidden}
 .sticky-bar{display:none}
 .reveal{transform:translateY(22px);transition:transform .8s var(--ease)}
 .reveal.in{transform:none}
 @media(max-width:1020px){.grid{grid-template-columns:repeat(2,1fr)}.perks{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){
+  nav,.arrow,.scrim,.sticky-bar{backdrop-filter:none;-webkit-backdrop-filter:none}
+  nav{background:rgba(7,8,6,.96)}
+  .arrow{background:rgba(10,11,8,.88)}
+  .card{will-change:auto}
+  .drawer{top:auto;left:12px;right:12px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:auto;max-height:calc(100svh - 36px);transform:translateY(calc(100% + 40px))}
+  .drawer.on{transform:none}
   .navlinks{display:none}
   .hud{display:none}
   .hero{min-height:auto}
@@ -235,7 +244,7 @@ footer{border-top:1px solid var(--line);padding:44px clamp(16px,4vw,44px) 110px;
   .modal-card{grid-template-columns:1fr}
   .modal-img{min-height:240px;max-height:300px}
   .chip.c1{left:4%;top:19%}.chip.c2{right:4%;top:25%}.chip.c3{left:4%}.chip.c4{right:4%}
-  .sticky-bar{display:flex;transform:translateY(140%);transition:transform .45s var(--ease);position:fixed;left:12px;right:12px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:70;background:rgba(16,18,12,.92);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:20px;padding:12px 14px;align-items:center;gap:12px;box-shadow:0 20px 50px rgba(0,0,0,.55)}
+  .sticky-bar{display:flex;transform:translateY(140%);transition:transform .45s var(--ease);position:fixed;left:12px;right:12px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:70;background:rgba(16,18,12,.97);border:1px solid var(--line);border-radius:20px;padding:12px 14px;align-items:center;gap:12px;box-shadow:0 20px 50px rgba(0,0,0,.55)}
   .sticky-bar .info{flex:1;min-width:0}
   .sticky-bar .info b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .sticky-bar .info span{color:var(--mut);font-size:12px}
@@ -307,7 +316,7 @@ footer{border-top:1px solid var(--line);padding:44px clamp(16px,4vw,44px) 110px;
 <div class="showcase-wrap" id="showcaseWrap">
   <div class="showcase">
     <div class="show-word" id="showWord">FLOAT</div>
-    <div class="show-shoe" id="showShoe"><img src="assets/volt-cut.webp" alt="AeroFlux Volt Strike sneaker floating in profile"></div>
+    <div class="show-shoe" id="showShoe"><img src="assets/volt-cut.webp" alt="AeroFlux Volt Strike sneaker floating in profile" loading="lazy" decoding="async"></div>
     <div class="chip c1" data-chip>ENGINEERED MESH UPPER</div>
     <div class="chip c2" data-chip>NITRO-FOAM MIDSOLE</div>
     <div class="chip c3" data-chip>CARBON PROPULSION PLATE</div>
@@ -331,7 +340,7 @@ footer{border-top:1px solid var(--line);padding:44px clamp(16px,4vw,44px) 110px;
       <div class="tab-panel" id="tabPanel"></div>
     </div>
     <figure class="craft-img reveal">
-      <img src="assets/ember.webp" alt="Court Royal Ember high-top sneaker in ember red leather" loading="lazy">
+      <img src="assets/ember.webp" alt="Court Royal Ember high-top sneaker in ember red leather" loading="lazy" decoding="async">
       <figcaption>COURT ROYAL · 'EMBER' — VAULT PIECE 02</figcaption>
     </figure>
   </div>
@@ -385,15 +394,15 @@ footer{border-top:1px solid var(--line);padding:44px clamp(16px,4vw,44px) 110px;
 
 <div class="scrim" id="scrim"></div>
 
-<aside class="drawer" id="drawer" aria-label="Shopping bag">
+<aside class="drawer" id="drawer" aria-label="Shopping bag" inert>
   <div class="drawer-head"><h3 id="drawerTitle">Your Bag</h3><button class="x" id="drawerClose" aria-label="Close">✕</button></div>
   <div class="drawer-body" id="drawerBody"></div>
 </aside>
 
-<div class="modal" id="quickModal" role="dialog" aria-modal="true" aria-label="Product quick view">
+<div class="modal" id="quickModal" role="dialog" aria-modal="true" aria-label="Product quick view" inert>
   <div class="modal-card">
     <button class="x" id="quickClose" aria-label="Close quick view">✕</button>
-    <div class="modal-img"><img id="quickImg" src="assets/volt.webp" alt=""></div>
+    <div class="modal-img"><img id="quickImg" src="assets/volt.webp" alt="" loading="lazy" decoding="async"></div>
     <div class="modal-body">
       <div class="cat" id="quickCat"></div>
       <h3 id="quickName"></h3>
@@ -406,7 +415,7 @@ footer{border-top:1px solid var(--line);padding:44px clamp(16px,4vw,44px) 110px;
   </div>
 </div>
 
-<div class="modal" id="enquiryModal" role="dialog" aria-modal="true" aria-label="Website enquiry">
+<div class="modal" id="enquiryModal" role="dialog" aria-modal="true" aria-label="Website enquiry" inert>
   <div class="modal-card" style="grid-template-columns:1fr;max-width:560px">
     <button class="x" id="enquiryClose" aria-label="Close enquiry">✕</button>
     <div class="modal-body">
@@ -424,7 +433,7 @@ footer{border-top:1px solid var(--line);padding:44px clamp(16px,4vw,44px) 110px;
   </div>
 </div>
 
-<div class="toast" id="toast" role="status"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 var SHOES=[
@@ -453,8 +462,8 @@ var pos=0,target=0,current=0,selectedSize=null,dragging=false,dragStartX=0,dragS
 var shoesEl=$("shoes"),slideEls=[];
 SHOES.forEach(function(s,i){
   var d=document.createElement("div");d.className="shoe";d.dataset.i=i;
-  d.innerHTML='<img src="'+s.cut+'" alt="'+s.model+" "+s.colorway+' sneaker" draggable="false"><span class="tag">'+s.model.toUpperCase()+" · "+s.colorway.toUpperCase()+"</span>";
-  shoesEl.appendChild(d);slideEls.push(d);
+  d.innerHTML='<img src="'+s.cut+'" alt="'+s.model+" "+s.colorway+' sneaker" draggable="false" decoding="async" '+(i===0?'fetchpriority="high"':'loading="lazy"')+'><span class="tag">'+s.model.toUpperCase()+" · "+s.colorway.toUpperCase()+"</span>";
+  shoesEl.appendChild(d);d._img=d.querySelector("img");d._tag=d.querySelector(".tag");slideEls.push(d);
 });
 function wrapOff(o){var n=SHOES.length;o=((o%n)+n)%n;if(o>n/2)o-=n;return o;}
 function render(){
@@ -464,10 +473,10 @@ function render(){
     var x=o*spread*100,sc=Math.max(.42,1-ao*.24),ry=o*-30,rz=o*4,op=ao>2.4?0:Math.max(.14,1-ao*.42);
     el.style.transform="translate(-50%,-50%) translateX("+x+"%) scale("+sc+") rotateY("+ry+"deg) rotateZ("+rz+"deg)";
     el.style.opacity=op;el.style.zIndex=String(20-Math.round(ao*4));
-    var blur=ao<.08?0:Math.min(7,ao*3.4),bright=1-Math.min(.55,ao*.3);
+    var blur=(ao<.08||w<760)?0:Math.min(7,ao*3.4),bright=1-Math.min(.55,ao*.3);
     var base=SHOES[i].filter;
-    el.querySelector("img").style.filter=(base?base+" ":"")+"blur("+blur+"px) brightness("+bright+")";
-    el.querySelector(".tag").style.opacity=ao<.35?1:0;
+    el._img.style.filter=(base?base+" ":"")+(blur?"blur("+blur+"px) ":"")+"brightness("+bright+")";
+    el._tag.style.opacity=ao<.35?1:0;
   });
 }
 var rafId=null;
@@ -565,7 +574,7 @@ FILTERS.forEach(function(f,i){
 });
 ALL.forEach(function(s){
   var c=document.createElement("article");c.className="card reveal";c.dataset.cat=s.cat;
-  c.innerHTML='<div class="card-img"><img src="'+s.img+'" alt="'+s.model+" "+s.colorway+' sneaker" loading="lazy" style="filter:'+s.filter+'"><span class="card-badge">'+s.cat+'</span></div>'+
+  c.innerHTML='<div class="card-img"><img src="'+s.img+'" alt="'+s.model+" "+s.colorway+' sneaker" loading="eager" fetchpriority="low" decoding="async" style="filter:'+s.filter+'"><span class="card-badge">'+s.cat+'</span></div>'+
    '<div class="card-body"><div class="cat">'+s.cat+' · UK 6–11</div><h3>'+s.model+' <span>‘'+s.colorway+'’</span></h3>'+
    '<div class="card-foot"><span class="p">'+inr(s.price)+'</span><button class="quick">Quick View</button></div></div>';
   c.querySelector(".quick").addEventListener("click",function(){openQuick(s);});
@@ -589,7 +598,7 @@ function openQuick(s){
   $("quickPrice").textContent=inr(s.price);
   $("quickWarn").textContent="";
   buildSizes($("quickSizes"),s,function(sz){quickSize=sz;$("quickWarn").textContent="";});
-  $("quickModal").classList.add("on");$("scrim").classList.add("on");
+  $("quickModal").removeAttribute("inert");$("quickModal").classList.add("on");$("scrim").classList.add("on");
 }
 $("quickAdd").addEventListener("click",function(){
   if(!quickSize){$("quickWarn").textContent="Pick a UK size first ↑";return;}
@@ -618,11 +627,13 @@ $("addBtn").addEventListener("click",tryAddHero);
 $("stickyAdd").addEventListener("click",tryAddHero);
 $("bagBtn").addEventListener("click",function(){openDrawer("bag");});
 
-var drawerMode="bag",payMethod="UPI";
-function openDrawer(mode){drawerMode=mode;renderDrawer();$("drawer").classList.add("on");$("scrim").classList.add("on");}
+var drawerMode="bag",payMethod="UPI",coState={name:"",phone:"",addr:""};
+function esc(v){return String(v).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");}
+function openDrawer(mode){drawerMode=mode;renderDrawer();$("drawer").removeAttribute("inert");$("drawer").classList.add("on");$("scrim").classList.add("on");}
 function closeAll(){
   $("drawer").classList.remove("on");$("scrim").classList.remove("on");
   $("quickModal").classList.remove("on");$("enquiryModal").classList.remove("on");
+  $("drawer").setAttribute("inert","");$("quickModal").setAttribute("inert","");$("enquiryModal").setAttribute("inert","");
 }
 $("drawerClose").addEventListener("click",closeAll);
 $("quickClose").addEventListener("click",closeAll);
@@ -635,9 +646,9 @@ function renderDrawer(){
   if(drawerMode==="checkout"){
     $("drawerTitle").textContent="Demo Checkout";
     body.innerHTML=
-     '<div class="field"><label for="coName">Full name</label><input id="coName" placeholder="Your name" autocomplete="name"></div>'+
-     '<div class="field"><label for="coPhone">Phone (WhatsApp)</label><input id="coPhone" placeholder="10-digit mobile number" inputmode="tel" autocomplete="tel"></div>'+
-     '<div class="field"><label for="coAddr">Delivery address in Gurugram</label><textarea id="coAddr" rows="2" placeholder="House, sector, landmark…"></textarea></div>'+
+     '<div class="field"><label for="coName">Full name</label><input id="coName" placeholder="Your name" autocomplete="name" value="'+esc(coState.name)+'"></div>'+
+     '<div class="field"><label for="coPhone">Phone (WhatsApp)</label><input id="coPhone" placeholder="10-digit mobile number" inputmode="tel" autocomplete="tel" value="'+esc(coState.phone)+'"></div>'+
+     '<div class="field"><label for="coAddr">Delivery address in Gurugram</label><textarea id="coAddr" rows="2" placeholder="House, sector, landmark…">'+esc(coState.addr)+'</textarea></div>'+
      '<div class="field"><label>Payment</label><div class="pay-opts">'+
        '<button class="pay'+(payMethod==="UPI"?" on":"")+'" data-pay="UPI"><b>UPI</b><span>Pay on confirmation</span></button>'+
        '<button class="pay'+(payMethod==="COD"?" on":"")+'" data-pay="COD"><b>Cash on Delivery</b><span>Pay at your door</span></button>'+
@@ -648,8 +659,14 @@ function renderDrawer(){
      '<button class="btn btn-solid full-btn" id="placeOrder">Place Demo Order →</button>'+
      '<button class="btn btn-ghost full-btn" id="backBag">← Back to Bag</button>'+
      '<p class="demo-note">Demo checkout — no real order is placed and no payment is taken. A live store connects this to UPI / COD confirmation on WhatsApp.</p>';
+    [["coName","name"],["coPhone","phone"],["coAddr","addr"]].forEach(function(pair){
+      $(pair[0]).addEventListener("input",function(){coState[pair[1]]=this.value;});
+    });
     body.querySelectorAll(".pay").forEach(function(p){
-      p.addEventListener("click",function(){payMethod=p.dataset.pay;renderDrawer();});
+      p.addEventListener("click",function(){
+        payMethod=p.dataset.pay;
+        body.querySelectorAll(".pay").forEach(function(x){x.classList.toggle("on",x===p);});
+      });
     });
     $("backBag").addEventListener("click",function(){drawerMode="bag";renderDrawer();});
     $("placeOrder").addEventListener("click",function(){
@@ -662,7 +679,7 @@ function renderDrawer(){
        '<p>Order <b style="color:var(--ink)">'+oid+'</b> · '+qty+' pair'+(qty===1?"":"s")+' · '+total+' via '+payMethod+'<br>'+
        'Thanks, '+name.split(" ")[0]+'. In a live store, this confirmation and delivery updates would arrive on WhatsApp at '+phone+'.</p>'+
        '<button class="btn btn-solid full-btn" id="confirmDone">Keep Browsing</button></div>';
-      bag=[];$("bagCount").textContent=0;
+      bag=[];$("bagCount").textContent=0;coState={name:"",phone:"",addr:""};
       $("confirmDone").addEventListener("click",function(){closeAll();drawerMode="bag";});
     });
     return;
@@ -674,7 +691,7 @@ function renderDrawer(){
     return;
   }
   var html=bag.map(function(item,idx){
-    return '<div class="bag-item"><img src="'+item.shoe.img+'" alt="" style="filter:'+item.shoe.filter+'">'+
+    return '<div class="bag-item"><img src="'+item.shoe.img+'" alt="" loading="lazy" decoding="async" style="filter:'+item.shoe.filter+'">'+
      '<div style="flex:1"><h4>'+item.shoe.model+' ‘'+item.shoe.colorway+'’</h4>'+
      '<div class="meta">UK '+item.size+' · '+item.shoe.cat+' · '+inr(item.shoe.price)+'</div>'+
      '<span class="qty"><button data-act="dec" data-i="'+idx+'" aria-label="Decrease quantity">−</button><b>'+item.qty+'</b><button data-act="inc" data-i="'+idx+'" aria-label="Increase quantity">+</button></span>'+
@@ -700,10 +717,14 @@ function renderDrawer(){
 }
 
 /* toast */
-var toastTimer=null;
+var toastTimer=null,toastClear=null;
 function toast(msg){
   var t=$("toast");t.textContent=msg;t.classList.add("on");
-  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("on");},2600);
+  clearTimeout(toastTimer);clearTimeout(toastClear);
+  toastTimer=setTimeout(function(){
+    t.classList.remove("on");
+    toastClear=setTimeout(function(){if(!t.classList.contains("on"))t.textContent="";},450);
+  },2600);
 }
 
 /* craft tabs */
@@ -733,7 +754,7 @@ function updateEnquiry(){
   $(id).addEventListener("input",updateEnquiry);$(id).addEventListener("change",updateEnquiry);
 });
 $("enquiryBtn").addEventListener("click",function(){
-  updateEnquiry();$("enquiryModal").classList.add("on");$("scrim").classList.add("on");
+  updateEnquiry();$("enquiryModal").removeAttribute("inert");$("enquiryModal").classList.add("on");$("scrim").classList.add("on");
 });
 $("enqCopy").addEventListener("click",function(){
   var txt=$("enqPreview").value;
@@ -780,6 +801,14 @@ document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
 
 setCurrent(0,false);
 render();
+(function(){
+  var hero=document.querySelector(".hero"),heroVisible=true;
+  function sync(){document.body.classList.toggle("anim-paused",!heroVisible||document.hidden);}
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(es){heroVisible=es[0].isIntersecting;sync();},{threshold:0}).observe(hero);
+  }
+  document.addEventListener("visibilitychange",sync);sync();
+})();
 </script>
 </body>
 </html>
