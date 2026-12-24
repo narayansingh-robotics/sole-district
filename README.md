@@ -1,3 +1,3 @@
 # SOLE DISTRICT
 
-Sample sneaker store website concept by Gurugram Web Studio.
+Sample sneaker store website concept by Horizon Web Studio.
